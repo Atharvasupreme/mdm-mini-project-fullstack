@@ -1,0 +1,356 @@
+:root {
+    /* Blueprint Theme Palette */
+    --color-bg-primary: #121A26;    /* Deep Charcoal/Navy */
+    --color-bg-secondary: #0A1017;  /* Darker Panel Background */
+    --color-text-main: #FFFFFF;     /* Pure White Text */
+    --color-line: #445566;          /* Subtle Grid/Separator Line */
+    --color-primary-accent: #00A3FF; /* Bright Blueprint Blue */
+    --color-secondary-accent: #28D98C; /* Clean Green for Highlights */
+    
+    /* Status Colors */
+    --status-healthy: #28D98C;      /* Green */
+    --status-low: #FFB300;          /* Amber */
+    --status-zero: #FF4455;         /* Red */
+    
+    --border-radius-minimal: 2px;
+    --font-mono: 'Share Tech Mono', monospace;
+    --font-sans: 'Roboto', sans-serif;
+}
+
+/* Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Roboto:wght@400;700&display=swap');
+
+/* --- GRID ANIMATION BACKGROUND --- */
+@keyframes pulse-line {
+    0% { background-position: 0 0; }
+    100% { background-position: -200px -200px; }
+}
+
+body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    /* Animated Grid Background */
+    background-image: linear-gradient(to right, var(--color-line) 1px, transparent 1px), 
+                      linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+    background-size: 20px 20px;
+    animation: pulse-line 120s linear infinite;
+}
+h1, h2, h3, h4 {
+    font-family: var(--font-mono);
+    color: var(--color-primary-accent);
+}
+
+/* --- HEADER & NAVIGATION (Structured, Clean) --- */
+header {
+    background-color: var(--color-bg-secondary);
+    border-bottom: 4px solid var(--color-primary-accent);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    padding: 20px 0;
+    margin-bottom: 30px;
+}
+.main-nav {
+    border-top: 1px solid var(--color-line);
+    padding-top: 15px;
+    gap: 60px; /* Increased gap for page links */
+    display: flex;
+    justify-content: center;
+}
+.nav-link {
+    color: var(--color-text-main);
+    text-transform: uppercase;
+    transition: color 0.3s, border-bottom 0.3s;
+    padding-bottom: 5px;
+    font-family: var(--font-mono);
+    text-decoration: none;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--color-secondary-accent);
+    border-bottom: 2px solid var(--color-secondary-accent);
+}
+
+/* --- MAIN CONTENT & PANELS (High Contrast) --- */
+.main-content-wrapper {
+    display: flex;
+    justify-content: center; 
+    align-items: flex-start;
+    width: 100%;
+    min-height: calc(100vh - 100px); 
+    padding: 0 20px 40px;
+}
+.container {
+    max-width: 1400px;
+    display: flex;
+    gap: 30px;
+    margin: 0; 
+    width: 100%;
+}
+.results-panel, .input-panel {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-line);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    border-radius: var(--border-radius-minimal);
+    padding: 30px;
+    margin-bottom: 30px;
+    flex-grow: 1;
+}
+h2 {
+    color: var(--color-secondary-accent);
+    border-bottom: 2px solid var(--color-line);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+/* --- ANALYSIS GRID --- */
+.analysis-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.analysis-box {
+    background-color: #0F1721;
+    border: 1px solid var(--color-line);
+    padding: 20px;
+    transition: all 0.3s;
+    text-align: center;
+}
+.analysis-box h4 {
+    color: var(--color-primary-accent);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+}
+.large-value-box span {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    color: var(--color-secondary-accent);
+}
+.hover-lift:hover {
+    transform: translateY(-3px) scale(1.01); 
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Added style for low stock alert */
+.analysis-box.alert-low-stock {
+    border-left: 5px solid var(--status-low);
+}
+
+
+/* --- TABLE STYLING (Sharp Lines) --- */
+.table-container {
+    overflow-x: auto;
+}
+#inventoryTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+#inventoryTable th, #inventoryTable td {
+    padding: 10px 8px;
+    text-align: left;
+}
+#inventoryTable th { 
+    background-color: var(--color-primary-accent); 
+    color: var(--color-bg-secondary); 
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+}
+#inventoryTable td {
+    border-bottom: 1px solid var(--color-line);
+    font-family: var(--font-mono);
+}
+#inventoryTable tbody tr:hover {
+    background-color: #172430; 
+}
+#inventoryTable th:last-child, #inventoryTable td:last-child {
+    width: 320px; /* Increased width to accommodate button spacing */
+}
+
+/* Stock Status Pills */
+.stock-pill {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--border-radius-minimal);
+    border: 1px solid;
+    text-transform: uppercase;
+    display: inline-block;
+}
+.stock-pill.healthy { background-color: var(--status-healthy); color: var(--color-bg-primary); border-color: var(--status-healthy); }
+.stock-pill.low { background-color: transparent; color: var(--status-low); border-color: var(--status-low); }
+.stock-pill.zero { background-color: var(--status-zero); color: white; border-color: var(--status-zero); }
+
+
+/* --- BUTTONS & FORMS (Increased Button Spacing) --- */
+.action-btn {
+    padding: 5px 8px;
+    margin: 4px; /* Increased margin for better separation */
+    border: 1px solid var(--color-line);
+    background: #172430;
+    color: var(--color-text-main);
+    border-radius: var(--border-radius-minimal);
+    font-size: 0.7rem;
+    transition: background-color 0.2s, color 0.2s;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.action-btn:hover {
+    background-color: var(--color-primary-accent);
+    color: var(--color-bg-primary);
+    border-color: var(--color-primary-accent);
+}
+.action-btn.add-btn { 
+    background-color: var(--status-healthy); 
+    color: var(--color-bg-primary); 
+    border-color: var(--status-healthy); 
+    font-weight: bold;
+    width: 40px; 
+}
+.action-btn.remove-btn { 
+    background-color: var(--status-zero); 
+    color: white; 
+    border-color: var(--status-zero);
+    font-weight: bold;
+    width: 40px;
+}
+.action-btn.edit-btn { 
+    background-color: transparent; 
+    color: var(--color-primary-accent); 
+    border-color: var(--color-primary-accent); 
+    font-weight: 700;
+}
+.action-btn.delete-btn { 
+    background-color: transparent; 
+    color: #FF7080;
+    border-color: #5C6773; 
+    font-weight: 700;
+}
+.action-btn.geo-btn { 
+    background-color: var(--color-primary-accent); 
+    color: white; 
+    border-color: var(--color-primary-accent); 
+    font-weight: 700;
+}
+
+.animated-btn {
+    background-color: var(--color-primary-accent) !important; 
+    color: white !important;
+    border: none;
+    font-weight: 700;
+    padding: 12px 25px;
+    border-radius: var(--border-radius-minimal);
+    transition: background-color 0.2s, transform 0.1s;
+    cursor: pointer;
+}
+.animated-btn:hover {
+    filter: brightness(1.2);
+    transform: translateY(-1px);
+}
+
+/* Form Styling - Decluttered */
+.add-form {
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+}
+.form-group {
+    margin-bottom: 15px;
+}
+.add-form input, .add-form select, .add-form textarea {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-line);
+    color: var(--color-text-main);
+    padding: 10px;
+    border-radius: var(--border-radius-minimal);
+    transition: border-color 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+}
+.add-form input:focus, .add-form select:focus, .add-form textarea:focus {
+    border-color: var(--color-primary-accent);
+    outline: none;
+}
+.form-group label {
+    color: var(--color-secondary-accent);
+    font-weight: 700;
+    margin-bottom: 5px;
+    display: block;
+    font-family: var(--font-mono);
+}
+.back-link {
+    color: var(--color-secondary-accent); 
+    text-decoration: none; 
+    font-weight: bold; 
+    margin-bottom: 20px; 
+    display: block;
+}
+
+/* --- MODAL (Stylized Pop-up for Location) --- */
+.modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: none; /* Controlled by JS */
+    justify-content: center;
+    align-items: center;
+}
+.modal-content {
+    background-color: #0F1721;
+    border: 2px solid var(--color-primary-accent);
+    border-radius: var(--border-radius-minimal);
+    box-shadow: 0 0 20px rgba(0, 163, 255, 0.5);
+    padding: 30px;
+    width: 90%;
+    max-width: 450px;
+}
+.modal-content h3 {
+    color: var(--color-primary-accent);
+    border-bottom: 1px dashed var(--color-line);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+.modal-icon {
+    color: var(--color-secondary-accent);
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+.modal-link-btn {
+    background: var(--color-secondary-accent);
+    color: var(--color-bg-primary);
+    padding: 10px 20px;
+    font-weight: 700;
+    border-radius: var(--border-radius-minimal);
+    transition: background-color 0.2s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .container { flex-direction: column; }
+    .analysis-section { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+    .main-nav { flex-direction: column; gap: 10px; }
+    .container { padding: 0 10px; }
+    #inventoryTable th:last-child, #inventoryTable td:last-child {
+        width: 100%; 
+        display: block;
+        text-align: center;
+        padding: 10px 0;
+    }
+    #inventoryTable td:last-child .action-btn {
+        margin: 4px 2px;
+    }
+    .analysis-box { padding: 15px; }
+}

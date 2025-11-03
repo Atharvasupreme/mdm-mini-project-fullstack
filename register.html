@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration | INV_SYS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <header>
+        <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 20px;">
+            <h1>[AUTH_REQ] NEW USER REGISTRATION</h1>
+            <p>Create a new account to access the inventory system.</p>
+        </div>
+    </header>
+    
+    <main class="main-content-wrapper center-page" style="display: flex; justify-content: center; align-items: flex-start; width: 100%;">
+        <section class="input-panel" style="max-width: 400px; width: 100%; margin-top: 30px;"> 
+            <a href="login.html" style="color: var(--color-secondary-accent); text-decoration: none; font-weight: bold; margin-bottom: 20px; display: block;">← RETURN TO LOGIN</a>
+            
+            <form id="registerForm" class="add-form">
+                <div class="form-group">
+                    <label for="regUsername">USERNAME (Min 4 chars)</label>
+                    <input type="text" id="regUsername" placeholder="Unique username" required minlength="4">
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">EMAIL</label>
+                    <input type="email" id="regEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">PASSWORD (Min 6 chars)</label>
+                    <input type="password" id="regPassword" placeholder="Secure Password" required minlength="6">
+                </div>
+                
+                <button type="submit" class="animated-btn" style="width: 100%;">REGISTER ACCOUNT</button>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const registerForm = document.getElementById('registerForm');
+            if (registerForm) {
+                registerForm.addEventListener('submit', handleRegistrationSubmission);
+            }
+        });
+
+        async function handleRegistrationSubmission(e) {
+            e.preventDefault();
+            const username = document.getElementById('regUsername').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+
+            const userData = { username, email, password };
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(userData)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    alert(`[REGISTRATION SUCCESS] User ${username} created. Redirecting to login.`);
+                    window.location.href = 'login.html'; 
+                } else {
+                    alert(`REGISTRATION FAILED: ${result.message || 'An error occurred during registration.'}`);
+                }
+            } catch (error) {
+                alert('NETWORK ERROR: Could not connect to the server (Is the server running on port 3000?).');
+            }
+        }
+    </script>
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+    </audio>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login | INV_SYS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <header>
+        <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 20px;">
+            <h1>[AUTH_REQ] SYSTEM LOGIN</h1>
+            <p>Access required to view and modify inventory data.</p>
+        </div>
+    </header>
+    
+    <main class="main-content-wrapper center-page" style="display: flex; justify-content: center; align-items: flex-start; width: 100%;">
+        <section class="input-panel" style="max-width: 400px; width: 100%; margin-top: 30px;"> 
+            <h2 style="color: var(--color-primary-accent); border-bottom: 2px solid var(--color-line); padding-bottom: 15px; margin-bottom: 20px;">ACCESS CONTROL</h2>
+            <form id="loginForm" class="add-form">
+                <div class="form-group">
+                    <label for="username">USERNAME</label>
+                    <input type="text" id="username" placeholder="e.g. manager" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">PASSWORD</label>
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                
+                <button type="submit" class="animated-btn" style="width: 100%;">ACCESS SYSTEM</button>
+                <p style="margin-top: 15px; font-size: 0.8rem; text-align: center; color: var(--color-line);">
+                    New User? 
+                    <a href="register.html" style="color: var(--color-secondary-accent); text-decoration: none; font-weight: bold;">REGISTER HERE</a>
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('loginForm');
+            if (loginForm) {
+                loginForm.addEventListener('submit', handleLoginSubmission);
+            }
+        });
+
+        async function handleLoginSubmission(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('authToken', result.token); 
+                    window.location.href = 'index.html'; 
+                } else {
+                    alert(`LOGIN FAILED: ${result.message || 'Check your credentials.'}`);
+                }
+            } catch (error) {
+                alert('NETWORK ERROR: Could not connect to the server (Is the server running on port 3000?).');
+            }
+        }
+    </script>
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+    </audio>
+</body>
+</html>
